@@ -87,7 +87,7 @@
     mode: "0750"
 
 - name: SELinux tasks
-  when: ansible_selinux.status == "enabled"
+  when: ansible_facts.selinux.status == "enabled"
   tags: ["selinux"]
   block:
     - name: Set SELinux context for certificates
