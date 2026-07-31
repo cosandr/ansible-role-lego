@@ -17,7 +17,7 @@
       retries: 5
       check_mode: false
 
-    - name: "Set lego version to {{ _latest_release.json.tag_name }}"
+    - name: "Set lego version to {{ _latest_release.json.tag_name | default('N/A') }}"
       ansible.builtin.set_fact:
         lego_version: "{{ _latest_release.json.tag_name }}"
 
